@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Optimize Pro</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;padding:16px;background:#0f1117;color:#f1f5f9;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;background:#171a23;border:1px solid #262b3a;border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h1{font-size:20px;margin:0 0 4px;color:#ff6b2b}
+.sub{font-size:12px;color:#94a3b8;margin-bottom:16px}
+label{display:block;font-size:13px;color:#cbd5e1;margin:12px 0 6px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #334155;background:#0f1117;color:#fff;font-size:14px}
+button{width:100%;margin-top:14px;padding:12px;border:none;border-radius:10px;background:#ff6b2b;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+button.secondary{background:#262b3a;margin-top:10px}
+button:disabled{opacity:.6;cursor:not-allowed}
+.hidden{display:none}
+.error{color:#f87171;font-size:12px;margin-top:8px}
+.notice-box{background:#1f1712;border:1px solid #f59e0b;border-radius:12px;padding:14px;font-size:13px;line-height:1.55;color:#fde68a}
+.notice-box h3{margin:0 0 8px;color:#fbbf24;font-size:15px}
+.card{background:#0f1117;border:1px solid #262b3a;border-radius:12px;padding:12px;margin-top:12px}
+.card h3{font-size:14px;margin:0 0 8px;color:#38bdf8}
+.card ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#e2e8f0}
+.badge{display:inline-block;background:#1e293b;color:#fbbf24;padding:4px 9px;border-radius:6px;font-size:11px;margin-bottom:10px}
+.check-item{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.check-item input{width:auto}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:999}
+.modal-overlay.hidden{display:none}
+.modal-box{width:100%;max-width:340px;background:#171a23;border:1px solid #ff6b2b;border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.modal-icon{font-size:36px;margin-bottom:8px}
+.modal-title{font-size:22px;font-weight:700;color:#fff;margin:0 0 8px}
+.modal-text{font-size:13px;color:#cbd5e1;margin:0 0 14px;line-height:1.5}
+.modal-credit{display:inline-block;background:#0f1117;border:1px solid #262b3a;color:#fbbf24;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>FF Optimize Pro</h1>
+  <div class="sub">No Root • No Panel • Daily 1-Model Config</div>
+
+  <div id="noticeScreen">
+    <div class="notice-box">
+      <h3>Important Notice</h3>
+      <p style="margin:0 0 8px;">• Cheat / panel / root modifier එකක් නෙවෙයි.</p>
+      <p style="margin:0 0 8px;">• දවසකට 1 Phone Model එකකට විතරයි settings generate කරන්න පුළුවන්.</p>
+      <p style="margin:0;">• Recommendations manually apply කරන්න.</p>
+    </div>
+    <div class="check-item" style="margin-top:12px;">
+      <input type="checkbox" id="acceptNotice">
+      <label for="acceptNotice" style="margin:0;cursor:pointer;">I understand &amp; accept this notice</label>
+    </div>
+    <button type="button" id="continueBtn">Continue to Login</button>
+    <div id="noticeError" class="error"></div>
+  </div>
+
+  <div id="loginScreen" class="hidden">
+    <label for="accessKey">Access Key / Login Code</label>
+    <input type="password" id="accessKey" placeholder="Enter your access key">
+    <button type="button" id="loginBtn">Login</button>
+    <div id="loginError" class="error"></div>
+  </div>
+
+  <div id="inputScreen" class="hidden">
+    <div class="badge" id="dailyStatus">Daily Quota: 1 Model Available</div>
+    <label for="model">Phone Model (1 Model per Day)</label>
+    <input type="text" id="model" placeholder="e.g. Samsung A06 / Redmi 12">
+    <label for="chipset">Chipset Tier</label>
+    <select id="chipset">
+      <option value="low">Entry / Low (Helio G35-G37, Unisoc T606, Exynos 850)</option>
+      <option value="midlow" selected>Mid-Low (Helio G85/G88/G99, SD 680/685)</option>
+      <option value="midhigh">Mid-High (SD 778G/7s Gen 2, Dimensity 7050+)</option>
+      <option value="unknown">Not Sure / Other</option>
+    </select>
+    <label for="ram">RAM</label>
+    <select id="ram">
+      <option value="2">2 GB</option>
+      <option value="3">3 GB</option>
+      <option value="4" selected>4 GB</option>
+      <option value="6">6 GB</option>
+      <option value="8">8 GB+</option>
+    </select>
+    <label for="storage">Total Storage</label>
+    <select id="storage">
+      <option value="32">32 GB</option>
+      <option value="64" selected>64 GB</option>
+      <option value="128">128 GB</option>
+      <option value="256">256 GB+</option>
+    </select>
+    <label for="freeSpace">Free Space Now</label>
+    <select id="freeSpace">
+      <option value="low">Less than 5 GB (Critical)</option>
+      <option value="mid" selected>5 GB - 15 GB</option>
+      <option value="high">More than 15 GB</option>
+    </select>
+    <label for="network">Network Type</label>
+    <select id="network">
+      <option value="4g">Mobile Data (4G)</option>
+      <option value="wifi">Wi-Fi</option>
+      <option value="unstable">Unstable / High Ping</option>
+    </select>
+    <label for="ffVersion">Free Fire Version</label>
+    <select id="ffVersion">
+      <option value="normal" selected>Free Fire (Normal)</option>
+      <option value="max">Free Fire MAX</option>
+    </select>
+    <button type="button" id="generateBtn">Generate Settings (Today's 1 Model)</button>
+    <div id="quotaError" class="error"></div>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <div class="badge" id="deviceBadge">Device Summary</div>
+    <div class="card"><h3>1. Free Fire In-Game Settings</h3><ul id="gameSettings"></ul></div>
+    <div class="card"><h3>2. Phone System Settings</h3><ul id="phoneSettings"></ul></div>
+    <div class="card"><h3>3. Network &amp; Storage Advice</h3><ul id="extraSettings"></ul></div>
+    <div class="card">
+      <h3>4. Pre-Game Checklist</h3>
+      <div class="check-item"><input type="checkbox"> Close background apps</div>
+      <div class="check-item"><input type="checkbox"> Turn ON Do Not Disturb (DND)</div>
+      <div class="check-item"><input type="checkbox"> Remove back cover if warm</div>
+      <div class="check-item"><input type="checkbox"> Battery &gt; 25%</div>
+    </div>
+    <button type="button" id="copyBtn">Copy Full Settings</button>
+    <button type="button" class="secondary" id="viewSavedBtn">View Today's Locked Model</button>
+  </div>
+</div>
+
+<div id="welcomeModal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-icon">👋</div>
+    <div class="modal-title">Welcome Back!</div>
+    <div class="modal-text">ඔයාගේ Free Fire optimization settings සූදානම් කරගන්න Next ඔබන්න.</div>
+    <div class="modal-credit">Made by Lahiru</div>
+    <button type="button" id="welcomeNextBtn">Next</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var VALID_KEY = "FF-2027";
+  var lastSummary = "";
+  var memStore = null;
+
+  function todayKey(){
+    var n = new Date();
+    var m = n.getMonth() + 1;
+    var d = n.getDate();
+    return "ff_opt_" + n.getFullYear() + "-" + (m < 10 ? "0" + m : m) + "-" + (d < 10 ? "0" + d : d);
+  }
+
+  function readSaved(k){
+    try{
+      var r = window.localStorage.getItem(k);
+      if(r) return JSON.parse(r);
+    }catch(e){}
+    return (memStore && memStore.k === k) ? memStore.d : null;
+  }
+
+  function writeSaved(k, d){
+    memStore = {k: k, d: d};
+    try{
+      window.localStorage.setItem(k, JSON.stringify(d));
+    }catch(e){}
+  }
+
+  function show(id){ document.getElementById(id).classList.remove("hidden"); }
+  function hide(id){ document.getElementById(id).classList.add("hidden"); }
+
+  document.getElementById("continueBtn").onclick = function(){
+    var err = document.getElementById("noticeError");
+    if(!document.getElementById("acceptNotice").checked){
+      err.textContent = "කරුණාකර notice එක accept කරන්න.";
+      return;
+    }
+    err.textContent = "";
+    hide("noticeScreen");
+    show("loginScreen");
+  };
+
+  document.getElementById("loginBtn").onclick = function(){
+    var key = document.getElementById("accessKey").value.trim();
+    var err = document.getElementById("loginError");
+    if(key === VALID_KEY){
+      err.textContent = "";
+      hide("loginScreen");
+      show("welcomeModal");
+    } else {
+      err.textContent = "Invalid access key.";
+    }
+  };
+
+  document.getElementById("welcomeNextBtn").onclick = function(){
+    hide("welcomeModal");
+    setupInput();
+  };
+
+  function setupInput(){
+    show("inputScreen");
+    var saved = readSaved(todayKey());
+    if(saved){
+      document.getElementById("dailyStatus").textContent = "Locked Today: " + saved.model;
+      document.getElementById("model").value = saved.model;
+      document.getElementById("model").disabled = true;
+      document.getElementById("generateBtn").disabled = true;
+      document.getElementById("generateBtn").textContent = "Today's Limit Reached (1 Model/Day)";
+      document.getElementById("quotaError").textContent = "අද දවසට එක model එකකට විතරයි settings දෙන්නේ.";
+    }
+  }
+
+  document.getElementById("generateBtn").onclick = function(){
+    var k = todayKey();
+    var existing = readSaved(k);
+    if(existing){ render(existing); return; }
+
+    var model = document.getElementById("model").value.trim();
+    var err = document.getElementById("quotaError");
+    if(!model){
+      err.textContent = "කරුණාකර Phone Model එක ඇතුලත් කරන්න.";
+      return;
+    }
+    err.textContent = "";
+
+    var chipset = document.getElementById("chipset").value;
+    var ram = parseInt(document.getElementById("ram").value, 10);
+    var storage = parseInt(document.getElementById("storage").value, 10);
+    var freeSpace = document.getElementById("freeSpace").value;
+    var network = document.getElementById("network").value;
+    var ffVersion = document.getElementById("ffVersion").value;
+
+    var game = [], phone = [], extra = [];
+    if(chipset === "low" || ram <= 3){
+      game.push("Graphics: Smooth", "High FPS: Normal", "Shadow: OFF");
+      if(ffVersion === "max") game.push("Use Normal Free Fire instead of MAX.");
+    } else if(chipset === "midlow" || ram <= 6){
+      game.push("Graphics: Smooth", "High FPS: High", "Shadow: OFF");
+      if(ffVersion === "max") game.push("FF MAX Lobby Animation: OFF");
+    } else {
+      game.push("Graphics: Standard (Smooth when warm)", "High FPS: High", "Shadow: OFF");
+    }
+    game.push("Download Center: Keep only maps & skins you play.");
+
+    phone.push("Developer Options > Animation scales: 0.5x", "RAM Plus / Virtual RAM: OFF", "Background process limit: At most 2", "Brightness: 60% - 75%");
+
+    if(freeSpace === "low") extra.push("URGENT (" + storage + "GB): Free up 6GB - 8GB.");
+    else if(freeSpace === "mid") extra.push("Storage (" + storage + "GB): Keep 20%+ free.");
+    else extra.push("Storage (" + storage + "GB): Healthy space.");
+
+    if(network === "4g") extra.push("4G: Lock to LTE/4G; limit background data.");
+    else if(network === "wifi") extra.push("Wi-Fi: Stay near router; turn OFF unused Bluetooth.");
+    else extra.push("High Ping: Toggle Airplane Mode 10s.");
+
+    var payload = {model:model, ram:ram, ffVersion:ffVersion, game:game, phone:phone, extra:extra};
+    writeSaved(k, payload);
+    render(payload);
+  };
+
+  function render(d){
+    document.getElementById("deviceBadge").textContent = d.model + " • " + d.ram + "GB • " + d.ffVersion.toUpperCase();
+    document.getElementById("gameSettings").innerHTML = d.game.map(function(x){return "<li>"+x+"</li>";}).join("");
+    document.getElementById("phoneSettings").innerHTML = d.phone.map(function(x){return "<li>"+x+"</li>";}).join("");
+    document.getElementById("extraSettings").innerHTML = d.extra.map(function(x){return "<li>"+x+"</li>";}).join("");
+    lastSummary = "FF Optimize Pro (" + d.model + ")\n[In-Game]\n- " + d.game.join("\n- ") + "\n[Phone]\n- " + d.phone.join("\n- ") + "\n[Storage & Network]\n- " + d.extra.join("\n- ");
+    hide("inputScreen");
+    show("resultScreen");
+  }
+
+  document.getElementById("viewSavedBtn").onclick = function(){
+    var ex = readSaved(todayKey());
+    if(ex) render(ex);
+  };
+
+  document.getElementById("copyBtn").onclick = function(){
+    if(!lastSummary) return;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(function(){alert("Settings copied!");}, fallback);
+    } else {
+      fallback();
+    }
+  };
+
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = lastSummary;
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy");alert("Settings copied!");}catch(e){}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
